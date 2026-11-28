@@ -1,0 +1,51 @@
+# CLAUDE.md
+
+Instructions for Claude Code when working in this repository. Claude reads this file at the start of every session.
+
+## About this project
+
+This is John Marks's technical writing portfolio: a [Docusaurus](https://docusaurus.io) site, published with GitHub Pages at https://johnbmarks.github.io/portfolio.
+
+John is the author and decides what the site says. Claude does the technical work (configuration, formatting, the publishing pipeline) and explains each step before doing it.
+
+## Where things are
+
+| Content | Location |
+|---|---|
+| Home page | `src/pages/index.js` |
+| About and Resume pages | `src/pages/about.md`, `src/pages/resume.md` |
+| Portfolio samples | `docs/` (each folder is a sidebar heading) |
+| Blog posts | `blog/` (files named like `2026-11-30-my-post.md`) |
+| Menu, footer, site settings | `docusaurus.config.js` |
+| Colors | `src/css/custom.css` |
+| Publishing workflow | `.github/workflows/deploy.yml` |
+| Setup and change log | `SETUP-NOTES.md` |
+
+## Commands
+
+```bash
+npm install     # first time only
+npm start       # live preview at http://localhost:3000/portfolio/
+npm run build   # full build; fails on broken links
+```
+
+## How we work
+
+- **Always work on a branch. Never commit to `main`.** Every change goes through a pull request, so it is reviewed, checked, and visible in the repository history.
+- One change per branch and pull request, with a short, descriptive branch name (for example `add-api-sample`).
+- Run `npm run build` before asking John to commit, and fix any errors.
+- **Ask John before running any command that changes anything on GitHub** (pushing, opening or merging pull requests, changing settings).
+- Log each step in `SETUP-NOTES.md`: what was done, what went wrong, and how it was fixed.
+- Explain briefly before acting. John is learning Git and GitHub.
+
+## Writing rules
+
+- **In blog posts and on all site pages, "I" always means John, never Claude.** Refer to Claude by name ("Claude", "Claude Code").
+- John writes the AI governance pieces, the "How I built this" page, and blog posts in his own words. Claude may interview, outline, structure, and suggest edits, but must not write that content for him.
+- Be transparent about AI use: don't present Claude's work as John's, or John's as Claude's.
+- Style: plain language, sentence-case headings, the serial comma, and active voice.
+
+## Privacy
+
+- This repository is public. Never add private material: personal contact details beyond what John has published, coaching notes, recovery codes, credentials, or confidential employer information.
+- Portfolio samples from past employers must be sanitized or anonymized before they are added.

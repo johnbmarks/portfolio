@@ -242,10 +242,10 @@ From Diana's session 3 homework (task 4: minimum viable pipeline). Third pull re
    | Rule | What it flags | Level |
    |---|---|---|
    | Headings | Headings that aren't in sentence case | Warning |
-   | ProductNames | "Github", "Linkedin", "Javascript" | Error |
-   | SimpleWords | "utilize", "leverage", "in order to" | Warning |
+   | ProductNames | `Github`, `Linkedin`, `Javascript` | Error |
+   | SimpleWords | `utilize`, `leverage`, `in order to` | Warning |
    | SerialComma | A list with no comma before the last "and" or "or" | Warning |
-   | Dismissive | "simply", "obviously", "easy" | Warning |
+   | Dismissive | `simply`, `obviously`, `easy` | Warning |
 
 3. Merged pull request #2 first. Both branches added an entry at the end of this file, so merging them separately would have caused a merge conflict.
 
@@ -253,3 +253,9 @@ From Diana's session 3 homework (task 4: minimum viable pipeline). Third pull re
 - Results appear on each pull request under **Checks**. Warnings show as notes. Only errors (and broken links or misspellings) turn a check red. A red check doesn't block merging; I decide what to do.
 - These are **deterministic** checks: the same text gives the same result every time, and they're free. They can't judge meaning. Checks that need judgment (for example, "does this page describe how AI was used accurately?") need Claude, which costs tokens and can vary.
 - Vale, Lychee, and codespell aren't installed on my Mac. They run only on GitHub, so this pull request is their first test.
+
+**First run, and the first fix:**
+- Lychee and codespell passed. Vale failed with 3 errors and 6 warnings, all in the Step 13 table above. The table quoted the "wrong" words as examples of what each rule catches, and Vale flagged them exactly as designed. This is a well-known problem for style checkers: they can't tell the difference between using a word and quoting it.
+- **Fix:** formatted the example words as code (with backticks). Vale skips code, and it's the usual way to show a literal word in documentation anyway.
+- Vale's result also appeared twice in the list of checks (once as "Style (Vale)" and once as "vale"). Changed how it reports (`reporter: github-pr-annotations`), so it appears once, with its notes shown next to the lines in **Files changed**.
+- Allowed a capital letter after a dash in headings, as well as after a colon, because the README title ("John Marks – Technical writing portfolio") was flagged.

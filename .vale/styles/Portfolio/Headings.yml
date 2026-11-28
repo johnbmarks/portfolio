@@ -6,6 +6,7 @@ scope: heading
 match: $sentence
 indicators:
   - ':'
+  - '–'
 exceptions:
   - AI
   - API

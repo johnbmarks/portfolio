@@ -210,3 +210,18 @@ From Diana's session 3 homework (task 1, site fixes, done as the first pull requ
 4. Built the site (no broken links) and checked it in the local preview.
 
 **Why a branch:** changes on a branch don't reach the live site until a pull request is reviewed and merged into `main`. This is how a documentation team works, and later the pipeline's checks will run on each pull request.
+
+**Result:** pull request #1 was merged on github.com on 2026-11-26, the branch was deleted, and the site redeployed with the changes.
+
+### Step 12: Project instructions for Claude — CLAUDE.md (2026-11-28)
+
+From Diana's session 3 homework (task 2: Claude setup). Second pull request.
+
+**What was done:**
+1. In GitHub Desktop: switched to `main` (already up to date), deleted the old local `site-quick-fixes` branch, and created a new branch `add-claude-md`. John created the branch himself this time.
+2. Added `CLAUDE.md` at the top of the repository. Claude Code reads this file at the start of every session in this folder, so the rules apply every time without being repeated. It covers what the site is, where things are, commands, how we work (always a branch and a pull request, never commit to `main`), writing rules ("I" always means John, never Claude), and privacy.
+
+**Notes:**
+- Without `CLAUDE.md`, each new Claude session starts with no knowledge of the project's rules.
+- This file is public on purpose. It shows how I set rules for an AI tool, which is part of AI governance.
+- Personal preferences that apply to all projects belong in a private file on the Mac (`~/.claude/CLAUDE.md`), not here.

@@ -1,0 +1,6 @@
+# Use the serial comma in lists of three or more: "red, white, and blue".
+extends: existence
+message: "Use the serial comma: add a comma before the last 'and' or 'or' in '%s'."
+level: warning
+tokens:
+  - '(?:[^\s,]+,){1,} \w+ (?:and|or) \w+[.?!]'

@@ -1,0 +1,11 @@
+# Product names are spelled the way their makers spell them.
+extends: substitution
+message: "Write '%s', not '%s'."
+level: error
+ignorecase: false
+swap:
+  Github: GitHub
+  Javascript: JavaScript
+  Linkedin: LinkedIn
+  Youtube: YouTube
+  Nodejs: Node.js

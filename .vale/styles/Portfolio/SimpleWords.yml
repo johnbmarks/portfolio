@@ -1,0 +1,13 @@
+# Prefer plain words.
+extends: substitution
+message: "Consider '%s' instead of '%s'."
+level: warning
+ignorecase: true
+swap:
+  utilize: use
+  utilise: use
+  leverage: use
+  in order to: to
+  prior to: before
+  facilitate: help
+  a number of: some

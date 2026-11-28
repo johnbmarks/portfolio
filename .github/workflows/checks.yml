@@ -1,0 +1,55 @@
+# Checks that run on every pull request into main.
+# Results appear on the pull request page under "Checks".
+# A failed check shows a red cross. It doesn't block merging: you decide what to do.
+
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  # Style: Vale checks the lines added in the pull request against the rules in .vale/styles/Portfolio
+  vale:
+    name: Style (Vale)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: errata-ai/vale-action@v2
+        with:
+          reporter: github-pr-check
+          filter_mode: added
+          fail_on_error: true
+
+  # Links: Lychee checks every web link in the Markdown files.
+  # Links between pages on the site are already checked by the Docusaurus build.
+  links:
+    name: Links (Lychee)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --root-dir ${{ github.workspace }}
+            --scheme https --scheme http
+            --exclude-loopback
+            --max-retries 2
+            './**/*.md'
+          fail: true
+
+  # Spelling: codespell catches common misspellings in all files
+  spelling:
+    name: Spelling (codespell)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: codespell-project/actions-codespell@v2
+        with:
+          skip: ./package-lock.json,./static,./.vale

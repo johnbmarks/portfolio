@@ -1,0 +1,11 @@
+# Words like "simply" and "easy" make readers feel bad when a task isn't easy for them.
+extends: existence
+message: "Avoid '%s'. The task may not feel that way to the reader."
+level: warning
+ignorecase: true
+tokens:
+  - simply
+  - obviously
+  - of course
+  - easy
+  - easily

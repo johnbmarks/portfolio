@@ -34,6 +34,7 @@ Edits to pages appear in the preview as soon as you save. Press **Ctrl + C** in 
 | Blog posts | `blog/` (add files named like `2026-11-30-my-post.md`) |
 | Site title, menu, footer | `docusaurus.config.js` |
 | Colors | `src/css/custom.css` |
+| Checks on pull requests | `.github/workflows/checks.yml`, style rules in `.vale/styles/Portfolio/` |
 
 For a record of how the site was set up, see [SETUP-NOTES.md](SETUP-NOTES.md).
 

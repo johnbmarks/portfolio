@@ -225,3 +225,31 @@ From Diana's session 3 homework (task 2: Claude setup). Second pull request.
 - Without `CLAUDE.md`, each new Claude session starts with no knowledge of the project's rules.
 - This file is public on purpose. It shows how I set rules for an AI tool, which is part of AI governance.
 - Personal preferences that apply to all projects belong in a private file on the Mac (`~/.claude/CLAUDE.md`), not here.
+
+**Result:** pull request #2 was merged on 2026-11-28 and its branch deleted.
+
+### Step 13: Checks on every pull request — the pipeline (2026-11-28)
+
+From Diana's session 3 homework (task 4: minimum viable pipeline). Third pull request, on the branch `add-pipeline`.
+
+**What was done:**
+1. Added `.github/workflows/checks.yml`, a GitHub Actions workflow that runs three checks on every pull request into `main`:
+   - **Vale** (style): checks the lines a pull request adds against my style rules.
+   - **Lychee** (links): checks every web link in the Markdown files. Links between pages on the site are already checked by the Docusaurus build.
+   - **codespell** (spelling): catches common misspellings in all files.
+2. Added `.vale.ini` (Vale's settings) and five Vale rules in `.vale/styles/Portfolio/`, one file each, matching the style rules in `CLAUDE.md`:
+
+   | Rule | What it flags | Level |
+   |---|---|---|
+   | Headings | Headings that aren't in sentence case | Warning |
+   | ProductNames | "Github", "Linkedin", "Javascript" | Error |
+   | SimpleWords | "utilize", "leverage", "in order to" | Warning |
+   | SerialComma | A list with no comma before the last "and" or "or" | Warning |
+   | Dismissive | "simply", "obviously", "easy" | Warning |
+
+3. Merged pull request #2 first. Both branches added an entry at the end of this file, so merging them separately would have caused a merge conflict.
+
+**Notes:**
+- Results appear on each pull request under **Checks**. Warnings show as notes. Only errors (and broken links or misspellings) turn a check red. A red check doesn't block merging; I decide what to do.
+- These are **deterministic** checks: the same text gives the same result every time, and they're free. They can't judge meaning. Checks that need judgment (for example, "does this page describe how AI was used accurately?") need Claude, which costs tokens and can vary.
+- Vale, Lychee, and codespell aren't installed on my Mac. They run only on GitHub, so this pull request is their first test.

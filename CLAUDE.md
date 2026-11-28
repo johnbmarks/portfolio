@@ -19,6 +19,7 @@ John is the author and decides what the site says. Claude does the technical wor
 | Menu, footer, site settings | `docusaurus.config.js` |
 | Colors | `src/css/custom.css` |
 | Publishing workflow | `.github/workflows/deploy.yml` |
+| Checks on pull requests (Vale, Lychee, codespell) | `.github/workflows/checks.yml`, style rules in `.vale/styles/Portfolio/` |
 | Setup and change log | `SETUP-NOTES.md` |
 
 ## Commands

@@ -1,0 +1,31 @@
+# Headings use sentence case: only the first word and names are capitalized.
+extends: capitalization
+message: "Use sentence case for headings: '%s'."
+level: warning
+scope: heading
+match: $sentence
+indicators:
+  - ':'
+exceptions:
+  - AI
+  - API
+  - Claude
+  - Claude Code
+  - CLAUDE.md
+  - Diana
+  - Docusaurus
+  - GitHub
+  - GitHub Actions
+  - GitHub Desktop
+  - GitHub Pages
+  - I
+  - John
+  - John Marks
+  - LinkedIn
+  - Lychee
+  - Mac
+  - macOS
+  - Node.js
+  - Notion
+  - README
+  - Vale

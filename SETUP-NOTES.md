@@ -259,3 +259,16 @@ From Diana's session 3 homework (task 4: minimum viable pipeline). Third pull re
 - **Fix:** formatted the example words as code (with backticks). Vale skips code, and it's the usual way to show a literal word in documentation anyway.
 - Vale's result also appeared twice in the list of checks (once as "Style (Vale)" and once as "vale"). Changed how it reports (`reporter: github-pr-annotations`), so it appears once, with its notes shown next to the lines in **Files changed**.
 - Allowed a capital letter after a dash in headings, as well as after a colon, because the README title ("John Marks – Technical writing portfolio") was flagged.
+
+### Step 14: First two real samples (2026-12-02)
+
+1. Agreed a simple rule for samples: a file is ready to publish only when it's saved directly in its company folder in `Professional portfolio` on my Mac. Drafts stay in Google Docs, and anything else goes in a "Not for publication" subfolder.
+2. Saved the unfinished Axonius sample with a local commit on its own branch (`add-axonius-sample`), so it didn't follow me to the new branch. It isn't on GitHub yet.
+3. Created the branch `add-review-guide-and-gsi-api` from `main` in GitHub Desktop.
+4. Claude copied two samples into the site, adding only the page settings at the top (title, sidebar position, description). The text is unchanged.
+   - `docs/developer-docs/gsi-password-cracking-api.md`: Gemini APU password cracking API (GSI Technology)
+   - `docs/processes-standards/documentation-review-guide.md`: Technical documentation creation and review guide
+5. Removed the two "coming soon" placeholder pages they replace, and the matching lines on the Portfolio landing page.
+6. Renamed the sidebar heading "Processes and standards" to "Documentation standards and processes", one of the six headings agreed on 29 Nov.
+
+**Note:** in GitHub Desktop, the Commit button looked pale, but it had already worked. The bottom-left corner said "Committed just now". Check there before clicking again.

@@ -237,17 +237,18 @@ From Diana's session 3 homework (task 4: minimum viable pipeline). Third pull re
    - **Vale** (style): checks the lines a pull request adds against my style rules.
    - **Lychee** (links): checks every web link in the Markdown files. Links between pages on the site are already checked by the Docusaurus build.
    - **codespell** (spelling): catches common misspellings in all files.
-2. Added `.vale.ini` (Vale's settings) and five Vale rules in `.vale/styles/Portfolio/`, one file each, matching the style rules in `CLAUDE.md`:
-
-   | Rule | What it flags | Level |
-   |---|---|---|
-   | Headings | Headings that aren't in sentence case | Warning |
-   | ProductNames | `Github`, `Linkedin`, `Javascript` | Error |
-   | SimpleWords | `utilize`, `leverage`, `in order to` | Warning |
-   | SerialComma | A list with no comma before the last "and" or "or" | Warning |
-   | Dismissive | `simply`, `obviously`, `easy` | Warning |
-
+2. Added `.vale.ini` (Vale's settings) and five Vale rules in `.vale/styles/Portfolio/`, one file each, matching the style rules in `CLAUDE.md` (see the table below).
 3. Merged pull request #2 first. Both branches added an entry at the end of this file, so merging them separately would have caused a merge conflict.
+
+**The five Vale rules:**
+
+| Rule | What it flags | Level |
+|---|---|---|
+| Headings | Headings that aren't in sentence case | Warning |
+| ProductNames | `Github`, `Linkedin`, `Javascript` | Error |
+| SimpleWords | `utilize`, `leverage`, `in order to` | Warning |
+| SerialComma | A list with no comma before the last "and" or "or" | Warning |
+| Dismissive | `simply`, `obviously`, `easy` | Warning |
 
 **Notes:**
 - Results appear on each pull request under **Checks**. Warnings show as notes. Only errors (and broken links or misspellings) turn a check red. A red check doesn't block merging; I decide what to do.
@@ -259,3 +260,17 @@ From Diana's session 3 homework (task 4: minimum viable pipeline). Third pull re
 - **Fix:** formatted the example words as code (with backticks). Vale skips code, and it's the usual way to show a literal word in documentation anyway.
 - Vale's result also appeared twice in the list of checks (once as "Style (Vale)" and once as "vale"). Changed how it reports (`reporter: github-pr-annotations`), so it appears once, with its notes shown next to the lines in **Files changed**.
 - Allowed a capital letter after a dash in headings, as well as after a colon, because the README title ("John Marks – Technical writing portfolio") was flagged.
+
+### Step 14: First portfolio sample — Axonius (2026-11-29)
+
+Fourth pull request, on the branch `add-axonius-sample`.
+
+**What was done:**
+1. Added a new Portfolio category, **Product documentation** (`docs/product-docs/`), second in the sidebar after Developer documentation. The other categories moved down one place.
+2. Added the sample `docs/product-docs/axonius-getting-started.md`: my getting-started guide to Axonius SaaS Management, converted from my PDF writing sample. The text is unchanged. The "Visit …" links at the end of each module section were removed, because they pointed into the Axonius product and would be broken links here.
+3. Used only the PDF. The other files in my Axonius folder (screenshots, statement of work, style guides, and internal documents) stay private.
+
+**Problem:** the Step 13 table fix from yesterday wasn't in the merged version. The table was still inside the numbered list, so it displayed with overlapping text.
+- **Cause:** `SETUP-NOTES.md` was open in a Markdown editor on my Mac while Claude edited it. The editor later saved its older copy over the fix, before the commit.
+- **Fix:** moved the table out of the list again, in this pull request.
+- **Lesson:** close a file in other apps before Claude edits it, or don't save it there afterwards.

@@ -272,3 +272,9 @@ From Diana's session 3 homework (task 4: minimum viable pipeline). Third pull re
 6. Renamed the sidebar heading "Processes and standards" to "Documentation standards and processes", one of the six headings agreed on 29 Nov.
 
 **Note:** in GitHub Desktop, the Commit button looked pale, but it had already worked. The bottom-left corner said "Committed just now". Check there before clicking again.
+
+### Step 15: Pipeline notes and drafting posts (2026-12-04)
+
+1. Moved my pipeline notes into the repository as `PIPELINE-NOTES.md`, so how I built the site is part of the portfolio. Until now they were in a private folder.
+2. Changed how blog and LinkedIn posts are drafted: I brain-dump the topic, Claude organizes it into a draft, and I fix what it got wrong. The AI governance pieces and the "How I built this" page stay in my own words. The rule is in `CLAUDE.md`.
+3. Added a rule to `CLAUDE.md`: log what the pipeline catches or misses in `PIPELINE-NOTES.md`.

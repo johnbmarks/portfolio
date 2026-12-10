@@ -37,12 +37,14 @@ npm run build   # full build; fails on broken links
 - Run `npm run build` before asking John to commit, and fix any errors.
 - **Ask John before running any command that changes anything on GitHub** (pushing, opening or merging pull requests, changing settings).
 - Log each step in `SETUP-NOTES.md`: what was done, what went wrong, and how it was fixed.
+- Log what the pipeline caught, missed, or John fixed by hand in `PIPELINE-NOTES.md`.
 - Explain briefly before acting. John is learning Git and GitHub.
 
 ## Writing rules
 
 - **In blog posts and on all site pages, "I" always means John, never Claude.** Refer to Claude by name ("Claude", "Claude Code").
-- John writes the AI governance pieces, the "How I built this" page, and blog posts in his own words. Claude may interview, outline, structure, and suggest edits, but must not write that content for him.
+- John writes the AI governance pieces and the "How I built this" page in his own words. Claude may interview, outline, structure, and suggest edits, but must not write that content for him.
+- **Blog and LinkedIn posts:** John brain-dumps the topic, in writing or by voice, and Claude organizes it into a draft. Keep John's points, examples, and opinions, and don't add facts, experiences, or opinions he didn't give. Mark anything Claude is unsure about. John then fixes what Claude got wrong and owns the final text.
 - Be transparent about AI use: don't present Claude's work as John's, or John's as Claude's.
 - Style: plain language, sentence-case headings, the serial comma, and active voice.
 

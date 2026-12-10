@@ -261,16 +261,39 @@ From Diana's session 3 homework (task 4: minimum viable pipeline). Third pull re
 - Vale's result also appeared twice in the list of checks (once as "Style (Vale)" and once as "vale"). Changed how it reports (`reporter: github-pr-annotations`), so it appears once, with its notes shown next to the lines in **Files changed**.
 - Allowed a capital letter after a dash in headings, as well as after a colon, because the README title ("John Marks – Technical writing portfolio") was flagged.
 
-### Step 14: First portfolio sample — Axonius (2026-11-29)
+### Step 14: First two real samples (2026-12-02)
 
-Fourth pull request, on the branch `add-axonius-sample`.
+1. Agreed a simple rule for samples: a file is ready to publish only when it's saved directly in its company folder in `Professional portfolio` on my Mac. Drafts stay in Google Docs, and anything else goes in a "Not for publication" subfolder.
+2. Saved the unfinished Axonius sample with a local commit on its own branch (`add-axonius-sample`), so it didn't follow me to the new branch. It isn't on GitHub yet.
+3. Created the branch `add-review-guide-and-gsi-api` from `main` in GitHub Desktop.
+4. Claude copied two samples into the site, adding only the page settings at the top (title, sidebar position, description). The text is unchanged.
+   - `docs/developer-docs/gsi-password-cracking-api.md`: Gemini APU password cracking API (GSI Technology)
+   - `docs/processes-standards/documentation-review-guide.md`: Technical documentation creation and review guide
+5. Removed the two "coming soon" placeholder pages they replace, and the matching lines on the Portfolio landing page.
+6. Renamed the sidebar heading "Processes and standards" to "Documentation standards and processes", one of the six headings agreed on 29 Nov.
+
+**Note:** in GitHub Desktop, the Commit button looked pale, but it had already worked. The bottom-left corner said "Committed just now". Check there before clicking again.
+
+### Step 15: Pipeline notes and drafting posts (2026-12-04)
+
+1. Moved my pipeline notes into the repository as `PIPELINE-NOTES.md`, so how I built the site is part of the portfolio. Until now they were in a private folder.
+2. Changed how blog and LinkedIn posts are drafted: I brain-dump the topic, Claude organizes it into a draft, and I fix what it got wrong. The AI governance pieces and the "How I built this" page stay in my own words. The rule is in `CLAUDE.md`.
+3. Added a rule to `CLAUDE.md`: log what the pipeline catches or misses in `PIPELINE-NOTES.md`.
+
+### Step 16: Axonius sample (2026-11-29 and 2026-12-10)
+
+On the branch `add-axonius-sample`. Started on 29 Nov as the first sample, then set aside until I wrote its introduction.
 
 **What was done:**
 1. Added a new Portfolio category, **Product documentation** (`docs/product-docs/`), second in the sidebar after Developer documentation. The other categories moved down one place.
 2. Added the sample `docs/product-docs/axonius-getting-started.md`: my getting-started guide to Axonius SaaS Management, converted from my PDF writing sample. The text is unchanged. The "Visit …" links at the end of each module section were removed, because they pointed into the Axonius product and would be broken links here.
 3. Used only the PDF. The other files in my Axonius folder (screenshots, statement of work, style guides, and internal documents) stay private.
 
-**Problem:** the Step 13 table fix from yesterday wasn't in the merged version. The table was still inside the numbered list, so it displayed with overlapping text.
+**Problem:** the Step 13 table fix from 28 Nov wasn't in the merged version. The table was still inside the numbered list, so it displayed with overlapping text.
 - **Cause:** `SETUP-NOTES.md` was open in a Markdown editor on my Mac while Claude edited it. The editor later saved its older copy over the fix, before the commit.
 - **Fix:** moved the table out of the list again, in this pull request.
 - **Lesson:** close a file in other apps before Claude edits it, or don't save it there afterwards.
+
+**Bringing the branch up to date (10 Dec):** the branch was older than pull requests #4 and #5, so Claude merged `main` into it on my Mac. Two files had been changed on both branches, which Git calls a conflict:
+- `SETUP-NOTES.md`: both branches had added a step at the end. Kept both, and renumbered this step from 14 to 16.
+- `docs/processes-standards/_category_.json`: kept the new name from `main`, "Documentation standards and processes", in fourth place, after Product documentation.

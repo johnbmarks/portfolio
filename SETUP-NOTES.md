@@ -237,17 +237,18 @@ From Diana's session 3 homework (task 4: minimum viable pipeline). Third pull re
    - **Vale** (style): checks the lines a pull request adds against my style rules.
    - **Lychee** (links): checks every web link in the Markdown files. Links between pages on the site are already checked by the Docusaurus build.
    - **codespell** (spelling): catches common misspellings in all files.
-2. Added `.vale.ini` (Vale's settings) and five Vale rules in `.vale/styles/Portfolio/`, one file each, matching the style rules in `CLAUDE.md`:
-
-   | Rule | What it flags | Level |
-   |---|---|---|
-   | Headings | Headings that aren't in sentence case | Warning |
-   | ProductNames | `Github`, `Linkedin`, `Javascript` | Error |
-   | SimpleWords | `utilize`, `leverage`, `in order to` | Warning |
-   | SerialComma | A list with no comma before the last "and" or "or" | Warning |
-   | Dismissive | `simply`, `obviously`, `easy` | Warning |
-
+2. Added `.vale.ini` (Vale's settings) and five Vale rules in `.vale/styles/Portfolio/`, one file each, matching the style rules in `CLAUDE.md` (see the table below).
 3. Merged pull request #2 first. Both branches added an entry at the end of this file, so merging them separately would have caused a merge conflict.
+
+**The five Vale rules:**
+
+| Rule | What it flags | Level |
+|---|---|---|
+| Headings | Headings that aren't in sentence case | Warning |
+| ProductNames | `Github`, `Linkedin`, `Javascript` | Error |
+| SimpleWords | `utilize`, `leverage`, `in order to` | Warning |
+| SerialComma | A list with no comma before the last "and" or "or" | Warning |
+| Dismissive | `simply`, `obviously`, `easy` | Warning |
 
 **Notes:**
 - Results appear on each pull request under **Checks**. Warnings show as notes. Only errors (and broken links or misspellings) turn a check red. A red check doesn't block merging; I decide what to do.
@@ -278,3 +279,21 @@ From Diana's session 3 homework (task 4: minimum viable pipeline). Third pull re
 1. Moved my pipeline notes into the repository as `PIPELINE-NOTES.md`, so how I built the site is part of the portfolio. Until now they were in a private folder.
 2. Changed how blog and LinkedIn posts are drafted: I brain-dump the topic, Claude organizes it into a draft, and I fix what it got wrong. The AI governance pieces and the "How I built this" page stay in my own words. The rule is in `CLAUDE.md`.
 3. Added a rule to `CLAUDE.md`: log what the pipeline catches or misses in `PIPELINE-NOTES.md`.
+
+### Step 16: Axonius sample (2026-11-29 and 2026-12-10)
+
+On the branch `add-axonius-sample`. Started on 29 Nov as the first sample, then set aside until I wrote its introduction.
+
+**What was done:**
+1. Added a new Portfolio category, **Product documentation** (`docs/product-docs/`), second in the sidebar after Developer documentation. The other categories moved down one place.
+2. Added the sample `docs/product-docs/axonius-getting-started.md`: my getting-started guide to Axonius SaaS Management, converted from my PDF writing sample. The text is unchanged. The "Visit …" links at the end of each module section were removed, because they pointed into the Axonius product and would be broken links here.
+3. Used only the PDF. The other files in my Axonius folder (screenshots, statement of work, style guides, and internal documents) stay private.
+
+**Problem:** the Step 13 table fix from 28 Nov wasn't in the merged version. The table was still inside the numbered list, so it displayed with overlapping text.
+- **Cause:** `SETUP-NOTES.md` was open in a Markdown editor on my Mac while Claude edited it. The editor later saved its older copy over the fix, before the commit.
+- **Fix:** moved the table out of the list again, in this pull request.
+- **Lesson:** close a file in other apps before Claude edits it, or don't save it there afterwards.
+
+**Bringing the branch up to date (10 Dec):** the branch was older than pull requests #4 and #5, so Claude merged `main` into it on my Mac. Two files had been changed on both branches, which Git calls a conflict:
+- `SETUP-NOTES.md`: both branches had added a step at the end. Kept both, and renumbered this step from 14 to 16.
+- `docs/processes-standards/_category_.json`: kept the new name from `main`, "Documentation standards and processes", in fourth place, after Product documentation.

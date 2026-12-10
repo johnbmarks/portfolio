@@ -8,7 +8,7 @@ description: A getting-started overview of Axonius SaaS Management, written by J
 
 ## About this sample
 
-INTRODUCTION TO COME: the problem, what I did, and the result.
+INTRODUCTION TO COME: An overview of Axonius SaaS Management, its key capabilities, and how it helps organizations discover, manage, and secure their SaaS environments.
 
 ---
 

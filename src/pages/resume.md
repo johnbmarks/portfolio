@@ -9,4 +9,4 @@ description: Resume of John Marks, senior technical writer
 
 Senior technical writer who identifies business problems and process gaps, and solves them with clear documentation, processes, and standards.
 
-My full resume is coming soon.
+[Download my resume (PDF)](/John_Marks_resume.pdf)

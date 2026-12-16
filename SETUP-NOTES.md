@@ -297,3 +297,12 @@ On the branch `add-axonius-sample`. Started on 29 Nov as the first sample, then 
 **Bringing the branch up to date (10 Dec):** the branch was older than pull requests #4 and #5, so Claude merged `main` into it on my Mac. Two files had been changed on both branches, which Git calls a conflict:
 - `SETUP-NOTES.md`: both branches had added a step at the end. Kept both, and renumbered this step from 14 to 16.
 - `docs/processes-standards/_category_.json`: kept the new name from `main`, "Documentation standards and processes", in fourth place, after Product documentation.
+
+### Step 17: GSI Elasticsearch brief, excerpt (2026-12-16)
+
+On the branch `add-elasticsearch-brief`.
+
+1. Added a new Portfolio category, **White papers and technical briefs** (`docs/white-papers/`), after Product documentation. The categories below it moved down one place.
+2. Added `docs/white-papers/gsi-elasticsearch-brief.md`, converted from the PDF. The original is marked "Proprietary". GSI published it on its website, but the PDF link no longer works, so the page links to a GSI article about the same plugin. I decided to publish an excerpt only, with credit to GSI.
+3. Left out both benchmark sections and the contact details.
+4. Claude suggested and made small language fixes: a misspelling, punctuation, agreement, and "builds on" instead of "leverages". I then revised the introduction to the sample and reworded parts of the text myself.

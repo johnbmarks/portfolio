@@ -306,3 +306,11 @@ On the branch `add-elasticsearch-brief`.
 2. Added `docs/white-papers/gsi-elasticsearch-brief.md`, converted from the PDF. The original is marked "Proprietary". GSI published it on its website, but the PDF link no longer works, so the page links to a GSI article about the same plugin. I decided to publish an excerpt only, with credit to GSI.
 3. Left out both benchmark sections and the contact details.
 4. Claude suggested and made small language fixes: a misspelling, punctuation, agreement, and "builds on" instead of "leverages". I then revised the introduction to the sample and reworded parts of the text myself.
+
+### Step 18: Resume PDF (2026-12-16 and 2026-12-17)
+
+1. Added my resume as a PDF, `static/John_Marks_resume.pdf`, and linked to it from `src/pages/resume.md` (pull request #8). I made the changes and published them myself.
+2. Replaced the PDF to fix its hidden title, which browsers can show in the tab (pull request #9). The first PDF still had the name of my working copy.
+3. Replaced the PDF with a one-page version, on the branch `update-resume`.
+
+**To update the resume:** in Google Docs, name the document `John_Marks_resume`, then choose **File › Download › PDF Document (.pdf)**. Replace the file in `static/` and keep the same file name, so that the link on the Resume page still works. Leave the phone number out, because the repository is public.

@@ -1,39 +1,136 @@
 /* Styles for the home page only */
 
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+/* Top banner */
+.hero {
+  background: #0f2c42;
+  color: #fff;
+  padding: clamp(3rem, 9vw, 6.5rem) 0;
+}
+
+.name {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #b9d3e6;
 }
 
 .thesis {
-  max-width: 46rem;
-  margin-left: auto;
-  margin-right: auto;
+  font-family: var(--ifm-heading-font-family);
+  font-stretch: 110%;
+  font-size: clamp(1.65rem, 4.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  max-width: 22em;
+  margin-bottom: 2.25rem;
+  text-wrap: balance;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+/* Yellow line, like a highlighter on a page */
+.marked {
+  text-decoration: underline;
+  text-decoration-color: #ffd145;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.16em;
 }
 
 .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
-  justify-content: center;
+  gap: 0.75rem;
 }
 
-/* White outline button that stays readable on the blue banner */
-.outlineButton {
+.primaryButton,
+.secondaryButton {
+  padding: 0.7rem 1.4rem;
+  border: 2px solid #ffd145;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.primaryButton {
+  background: #ffd145;
+  color: #0f2c42;
+}
+
+.secondaryButton {
+  border-color: #6f93ad;
   color: #fff;
-  --ifm-button-border-color: #fff;
 }
 
-.outlineButton:hover {
-  color: var(--ifm-color-primary-darkest);
-  background-color: #fff;
+.primaryButton:hover {
+  background: #ffe083;
+  border-color: #ffe083;
+  color: #0f2c42;
+  text-decoration: none;
+}
+
+.secondaryButton:hover {
+  border-color: #fff;
+  color: #fff;
+  text-decoration: none;
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* List of samples */
+.work {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.samples {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--site-line);
+}
+
+.sample {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 0.35rem 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--site-line);
+  color: inherit;
+}
+
+.sample:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sampleType {
+  color: var(--site-muted);
+  padding-top: 0.15rem;
+}
+
+.sampleTitle {
+  display: block;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ifm-color-primary);
+}
+
+.sample:hover .sampleTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sampleText {
+  display: block;
+  margin-top: 0.3rem;
+  max-width: 38em;
+}
+
+@media screen and (max-width: 768px) {
+  .sample {
+    grid-template-columns: 1fr;
+    padding: 1.25rem 0;
+  }
 }

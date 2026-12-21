@@ -314,3 +314,18 @@ On the branch `add-elasticsearch-brief`.
 3. Replaced the PDF with a one-page version, on the branch `update-resume`.
 
 **To update the resume:** in Google Docs, name the document `John_Marks_resume`, then choose **File › Download › PDF Document (.pdf)**. Replace the file in `static/` and keep the same file name, so that the link on the Resume page still works. Leave the phone number out, because the repository is public.
+
+### Step 19: About page and new design (2026-12-17 and 2026-12-21)
+
+On the branch `redesign-and-about`.
+
+1. **About page:** I wrote most of the text. Claude drafted the opening from my resume, suggested the headings, made small edits (serial commas and US spelling), and added contact links.
+2. **Home page:** replaced the three general boxes with a "Selected work" list that links to the published samples. New colors and a larger introduction.
+3. **Whole site:** new fonts (Archivo for headings, Source Sans for text), installed as packages so that they load from my site and not from another company's server. Tables scroll sideways on phones.
+4. **Resume page:** the download link is now a button.
+5. **Portfolio overview:** now lists the published samples.
+6. **Link check:** Lychee now skips LinkedIn links, because LinkedIn blocks automated checks (error 999) even when the link works.
+
+**Problem:** the build failed with broken links from the home page to the samples.
+- **Cause:** the site address already starts with `/portfolio`, and so does the Portfolio section. Docusaurus treated `/portfolio/...` as the full address.
+- **Fix:** home page links to samples start with `/portfolio/portfolio/`.

@@ -101,6 +101,7 @@ const config = {
           {
             title: 'Elsewhere',
             items: [
+              {label: 'LinkedIn', href: 'https://www.linkedin.com/in/johnbmarks'},
               {label: 'GitHub', href: 'https://github.com/johnbmarks'},
             ],
           },

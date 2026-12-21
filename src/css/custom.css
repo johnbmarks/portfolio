@@ -1,3 +1,6 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/source-sans-3';
+
 /**
  * Site-wide styles. The colors below set the site's main (primary) color.
  * Docusaurus uses Infima: https://infima.dev
@@ -11,12 +14,34 @@
   --ifm-color-primary-light: #226899;
   --ifm-color-primary-lighter: #246da0;
   --ifm-color-primary-lightest: #297bb5;
-  --ifm-code-font-size: 95%;
+  --ifm-code-font-size: 90%;
+
+  /* Fonts: Archivo for headings, Source Sans for text */
+  --ifm-font-family-base: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --ifm-heading-font-family: 'Archivo Variable', system-ui, sans-serif;
+  --ifm-font-size-base: 112.5%;
+  --ifm-line-height-base: 1.6;
+  --ifm-heading-font-weight: 650;
+  --ifm-heading-color: #0f2c42;
+  --ifm-font-color-base: #24323d;
+
+  /* Menu bar */
+  --ifm-navbar-shadow: none;
+
+  /* Lines and quieter text */
+  --site-line: #d5dee5;
+  --site-muted: #566874;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
 /* Lighter shades for dark mode, so text stays readable */
 [data-theme='dark'] {
+  --ifm-background-color: #101a22;
+  --ifm-background-surface-color: #101a22;
+  --ifm-heading-color: #f1f6fa;
+  --ifm-font-color-base: #d3dde5;
+  --site-line: #2b3b48;
+  --site-muted: #9db0be;
   --ifm-color-primary: #6cb4e4;
   --ifm-color-primary-dark: #52a7e0;
   --ifm-color-primary-darker: #45a1dd;
@@ -25,4 +50,76 @@
   --ifm-color-primary-lighter: #93c7eb;
   --ifm-color-primary-lightest: #bad9f1;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Menu bar: a thin line instead of a shadow */
+.navbar {
+  border-bottom: 1px solid var(--site-line);
+}
+
+.navbar__title {
+  font-family: var(--ifm-heading-font-family);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Main heading on the About, Resume, and sample pages */
+.markdown h1:first-child,
+.markdown > h1,
+.mdx-wrapper main h1 {
+  --ifm-h1-font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+/* Links inside text are underlined, so they don't rely on color alone */
+.markdown p a,
+.markdown li a,
+.mdx-wrapper main p a,
+.mdx-wrapper main li a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* Wide tables scroll sideways on phones instead of breaking the page */
+.markdown table {
+  display: block;
+  overflow-x: auto;
+}
+
+/* Download button on the Resume page */
+html main .download-button p a {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  background: #0f2c42;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html main .download-button p a:hover {
+  background: #1f5f8b;
+}
+
+html[data-theme='dark'] main .download-button p a {
+  background: #ffd145;
+  color: #0f2c42;
+}
+
+.footer--dark {
+  --ifm-footer-background-color: #0f2c42;
+}
+
+[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: #0a1218;
+}
+
+/* No underlines in the "on this page" menu */
+.mdx-wrapper main .table-of-contents li a {
+  text-decoration: none;
 }

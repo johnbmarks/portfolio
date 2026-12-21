@@ -13,7 +13,7 @@ John is the author and decides what the site says. Claude does the technical wor
 | Content | Location |
 |---|---|
 | Home page | `src/pages/index.js` |
-| About and Resume pages | `src/pages/about.md`, `src/pages/resume.md` |
+| About page and resume PDF | `src/pages/about.md`, `static/John_Marks_resume.pdf` |
 | Portfolio samples | `docs/` (each folder is a sidebar heading) |
 | Blog posts | `blog/` (files named like `2026-11-30-my-post.md`) |
 | Menu, footer, site settings | `docusaurus.config.js` |

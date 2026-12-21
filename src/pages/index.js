@@ -7,38 +7,6 @@ import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
 
-// The "Selected work" list. To add a sample, copy a block and edit it.
-// Links need /portfolio twice: once for the site address, once for the section.
-const samples = [
-  {
-    type: 'Developer documentation',
-    title: 'Gemini APU password cracking API',
-    description:
-      'REST API reference for a Wi-Fi password recovery tool running on the GSI Gemini APU.',
-    to: '/portfolio/portfolio/developer-docs/gsi-password-cracking-api',
-  },
-  {
-    type: 'Product documentation',
-    title: 'Getting started with Axonius SaaS Management',
-    description: 'A getting-started overview of a SaaS management platform.',
-    to: '/portfolio/portfolio/product-docs/axonius-getting-started',
-  },
-  {
-    type: 'White papers and briefs',
-    title: 'GSI Elasticsearch k-NN plugin',
-    description:
-      'Excerpt from an application brief about vector similarity search in Elasticsearch.',
-    to: '/portfolio/portfolio/white-papers/gsi-elasticsearch-brief',
-  },
-  {
-    type: 'Standards and processes',
-    title: 'Technical documentation creation and review guide',
-    description:
-      'The process for creating, reviewing, approving, and publishing technical documentation.',
-    to: '/portfolio/portfolio/processes-standards/documentation-review-guide',
-  },
-];
-
 function HomepageHeader() {
   return (
     <header className={styles.hero}>
@@ -46,19 +14,16 @@ function HomepageHeader() {
         <Heading as="h1" className={styles.name}>
           John Marks
         </Heading>
-        <p className={styles.thesis}>
-          Senior technical writer who identifies business problems and process
-          gaps, and solves them with{' '}
-          <span className={styles.marked}>
-            clear documentation, processes, and standards.
-          </span>
+        <p className={styles.tagline}>
+          AI-assisted workflows. Clear process.{' '}
+          <span className={styles.accent}>Human judgment.</span>
         </p>
         <div className={styles.buttons}>
-          <Link className={styles.primaryButton} to="/portfolio">
-            View my portfolio
+          <Link className={styles.secondaryButton} to="/about">
+            About me
           </Link>
-          <Link className={styles.secondaryButton} to="/resume">
-            Resume
+          <Link className={styles.primaryButton} to="/portfolio/portfolio">
+            See my work
           </Link>
         </div>
       </div>
@@ -72,21 +37,45 @@ export default function Home() {
       title="Senior technical writer"
       description="Portfolio of John Marks, senior technical writer">
       <HomepageHeader />
-      <main className={`container ${styles.work}`}>
-        <Heading as="h2">Selected work</Heading>
-        <ul className={styles.samples}>
-          {samples.map((item) => (
-            <li key={item.to}>
-              <Link className={styles.sample} to={item.to}>
-                <span className={styles.sampleType}>{item.type}</span>
-                <span>
-                  <span className={styles.sampleTitle}>{item.title}</span>
-                  <span className={styles.sampleText}>{item.description}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
+      <main className={`container ${styles.content}`}>
+        <Heading as="h2">What I do</Heading>
+        <p>
+          I'm a senior technical writer specializing in complex software, AI
+          hardware, and developer platforms. I also establish documentation
+          standards and review processes that help keep content accurate,
+          consistent, and reliable.
+        </p>
+
+        <Heading as="h2">How this site works</Heading>
+        <p>
+          I run this site as a small documentation project. Every change goes
+          through a pull request and three automated checks. I review the
+          results before publishing.
+        </p>
+        <ul>
+          <li>
+            <strong>Style:</strong> Vale checks new text against my style rules.
+          </li>
+          <li>
+            <strong>Spelling:</strong> codespell catches common misspellings.
+          </li>
+          <li>
+            <strong>Links:</strong> Lychee checks that web links still work.
+          </li>
         </ul>
+        <p>
+          I use Claude Code to help build and maintain the site, while retaining
+          editorial control over its content. I've also added an{' '}
+          <a href="/portfolio/llms.txt">
+            <code>llms.txt</code>
+          </a>{' '}
+          file to help AI agents navigate the site's content.
+        </p>
+        <p>
+          <Link to="https://github.com/johnbmarks/portfolio">
+            See how it's built on GitHub
+          </Link>
+        </p>
       </main>
     </Layout>
   );

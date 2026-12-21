@@ -1,0 +1,21 @@
+# John Marks: technical writing portfolio
+
+> Portfolio of John Marks, a senior technical writer who documents complex software, AI hardware, and developer platforms. The site is built with Docusaurus and published through GitHub.
+
+The sample links below open the Markdown source of each page.
+
+## Writing samples
+
+- [Gemini APU password cracking API](https://raw.githubusercontent.com/johnbmarks/portfolio/main/docs/developer-docs/gsi-password-cracking-api.md): REST API reference for a Wi-Fi password recovery tool, written for GSI Technology
+- [Getting started with Axonius SaaS Management](https://raw.githubusercontent.com/johnbmarks/portfolio/main/docs/product-docs/axonius-getting-started.md): product overview of a SaaS management platform
+- [GSI Elasticsearch k-NN plugin](https://raw.githubusercontent.com/johnbmarks/portfolio/main/docs/white-papers/gsi-elasticsearch-brief.md): excerpt from an application brief about vector similarity search
+- [Technical documentation creation and review guide](https://raw.githubusercontent.com/johnbmarks/portfolio/main/docs/processes-standards/documentation-review-guide.md): process for creating, reviewing, approving, and publishing documentation
+
+## About John
+
+- [About](https://raw.githubusercontent.com/johnbmarks/portfolio/main/src/pages/about.md): experience, approach, and contact details
+- [Resume](https://johnbmarks.github.io/portfolio/John_Marks_resume.pdf): one-page PDF
+
+## Optional
+
+- [Pipeline notes](https://raw.githubusercontent.com/johnbmarks/portfolio/main/PIPELINE-NOTES.md): how the automated checks on this site work

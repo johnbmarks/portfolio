@@ -40,6 +40,7 @@ jobs:
             --root-dir ${{ github.workspace }}
             --scheme https --scheme http
             --exclude-loopback
+            --exclude linkedin.com
             --max-retries 2
             './**/*.md'
           fail: true

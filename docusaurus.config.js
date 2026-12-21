@@ -72,12 +72,19 @@ const config = {
         items: [
           {to: '/about', label: 'About', position: 'left'},
           {
-            type: 'docSidebar',
-            sidebarId: 'portfolioSidebar',
-            position: 'left',
+            // The full address: '/portfolio' alone opens the home page
+            to: '/portfolio/portfolio',
             label: 'Portfolio',
+            position: 'left',
+            activeBaseRegex: '/portfolio/portfolio',
           },
-          {to: '/resume', label: 'Resume', position: 'left'},
+          {
+            // Opens the PDF in static/ directly, in a new tab
+            href: 'pathname:///portfolio/John_Marks_resume.pdf',
+            label: 'Resume',
+            position: 'left',
+            target: '_blank',
+          },
           {to: '/blog', label: 'Blog', position: 'left'},
           {
             href: 'https://github.com/johnbmarks/portfolio',
@@ -89,22 +96,16 @@ const config = {
       footer: {
         style: 'dark',
         links: [
+          {label: 'About', to: '/about'},
+          {label: 'Portfolio', to: '/portfolio/portfolio'},
           {
-            title: 'Site',
-            items: [
-              {label: 'About', to: '/about'},
-              {label: 'Portfolio', to: '/portfolio'},
-              {label: 'Resume', to: '/resume'},
-              {label: 'Blog', to: '/blog'},
-            ],
+            label: 'Resume',
+            href: 'pathname:///portfolio/John_Marks_resume.pdf',
+            target: '_blank',
           },
-          {
-            title: 'Elsewhere',
-            items: [
-              {label: 'LinkedIn', href: 'https://www.linkedin.com/in/johnbmarks'},
-              {label: 'GitHub', href: 'https://github.com/johnbmarks'},
-            ],
-          },
+          {label: 'Blog', to: '/blog'},
+          {label: 'LinkedIn', href: 'https://www.linkedin.com/in/johnbmarks'},
+          {label: 'GitHub', href: 'https://github.com/johnbmarks'},
         ],
         copyright: `© ${new Date().getFullYear()} John Marks. Built with Docusaurus.`,
       },

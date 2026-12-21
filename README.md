@@ -29,7 +29,7 @@ Edits to pages appear in the preview as soon as you save. Press **Ctrl + C** in 
 |---|---|
 | Home page | `src/pages/index.js` |
 | About page | `src/pages/about.md` |
-| Resume page | `src/pages/resume.md` |
+| Resume (PDF) | `static/John_Marks_resume.pdf` |
 | Portfolio samples | `docs/` (each folder is a sidebar heading) |
 | Blog posts | `blog/` (add files named like `2026-11-30-my-post.md`) |
 | Site title, menu, footer | `docusaurus.config.js` |

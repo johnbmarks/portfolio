@@ -19,11 +19,14 @@
   /* Fonts: Archivo for headings, Source Sans for text */
   --ifm-font-family-base: 'Source Sans 3 Variable', system-ui, sans-serif;
   --ifm-heading-font-family: 'Archivo Variable', system-ui, sans-serif;
-  --ifm-font-size-base: 112.5%;
+  --ifm-font-size-base: 106.25%;
   --ifm-line-height-base: 1.6;
   --ifm-heading-font-weight: 650;
   --ifm-heading-color: #0f2c42;
   --ifm-font-color-base: #24323d;
+
+  /* Page background, set so that it changes back from dark mode */
+  --ifm-background-color: #fff;
 
   /* Menu bar */
   --ifm-navbar-shadow: none;
@@ -32,6 +35,15 @@
   --site-line: #d5dee5;
   --site-muted: #566874;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --site-on-primary: #fff;
+
+  /* Home page banner and footer: dark blue text on cream */
+  --site-banner: #f5ead3;
+  --site-banner-text: #0f2c42;
+  --site-banner-accent: #1f5f8b;
+  --site-banner-line: #0f2c42;
+  --site-button: #0f2c42;
+  --site-button-text: #fff;
 }
 
 /* Lighter shades for dark mode, so text stays readable */
@@ -50,6 +62,15 @@
   --ifm-color-primary-lighter: #93c7eb;
   --ifm-color-primary-lightest: #bad9f1;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --site-on-primary: #0f2c42;
+
+  /* Home page banner: white and yellow text on dark blue */
+  --site-banner: #0f2c42;
+  --site-banner-text: #fff;
+  --site-banner-accent: #ffd145;
+  --site-banner-line: #ffd145;
+  --site-button: #ffd145;
+  --site-button-text: #0f2c42;
 }
 
 /* Menu bar: a thin line instead of a shadow */
@@ -68,11 +89,20 @@ h3 {
   text-wrap: balance;
 }
 
-/* Main heading on the About, Resume, and sample pages */
-.markdown h1:first-child,
-.markdown > h1,
+/* Heading sizes on all pages except the home page */
+main .markdown h1:first-child,
 .mdx-wrapper main h1 {
-  --ifm-h1-font-size: clamp(2rem, 5vw, 2.75rem);
+  font-size: clamp(1.9rem, 4.5vw, 2.4rem);
+}
+
+main .markdown h2,
+.mdx-wrapper main h2 {
+  font-size: 1.4rem;
+}
+
+main .markdown h3,
+.mdx-wrapper main h3 {
+  font-size: 1.15rem;
 }
 
 /* Links inside text are underlined, so they don't rely on color alone */
@@ -91,28 +121,12 @@ h3 {
   overflow-x: auto;
 }
 
-/* Download button on the Resume page */
-html main .download-button p a {
-  display: inline-block;
-  padding: 0.7rem 1.4rem;
-  border-radius: 6px;
-  background: #0f2c42;
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-html main .download-button p a:hover {
-  background: #1f5f8b;
-}
-
-html[data-theme='dark'] main .download-button p a {
-  background: #ffd145;
-  color: #0f2c42;
-}
-
 .footer--dark {
-  --ifm-footer-background-color: #0f2c42;
+  --ifm-footer-background-color: var(--site-banner);
+  --ifm-footer-color: var(--site-banner-text);
+  --ifm-footer-title-color: var(--site-banner-text);
+  --ifm-footer-link-color: var(--site-banner-text);
+  --ifm-footer-link-hover-color: var(--site-banner-accent);
 }
 
 [data-theme='dark'] .footer--dark {
@@ -122,4 +136,63 @@ html[data-theme='dark'] main .download-button p a {
 /* No underlines in the "on this page" menu */
 .mdx-wrapper main .table-of-contents li a {
   text-decoration: none;
+}
+
+/* Portfolio page: a centered column with close spacing and plain links */
+@media (min-width: 997px) {
+  .docs-doc-id-intro main {
+    max-width: 100% !important;
+  }
+
+  .docs-doc-id-intro main > div[class*='container'] {
+    max-width: 1140px !important;
+    margin: 0 auto;
+    padding: 3rem 1rem 3rem clamp(1rem, 9vw, 7rem) !important;
+  }
+}
+
+.docs-doc-id-intro main .markdown h1:first-child {
+  font-size: clamp(2.1rem, 5vw, 2.75rem);
+  margin-bottom: 1rem;
+}
+
+.docs-doc-id-intro main .markdown h2 {
+  margin: 1.5rem 0 0.75rem;
+}
+
+.docs-doc-id-intro main .markdown li a {
+  text-decoration: none;
+}
+
+.docs-doc-id-intro main .markdown li a:hover {
+  text-decoration: underline;
+}
+
+/* Footer: one short row of links */
+.footer {
+  --ifm-footer-padding-vertical: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.footer .footer__links {
+  margin-bottom: 0.4rem;
+}
+
+/* On phones, keep the footer links side by side instead of in a tall list */
+@media (max-width: 996px) {
+  .footer .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 1.25rem;
+  }
+
+  .footer .footer__link-item {
+    line-height: 2;
+    width: auto;
+  }
+
+  .footer .footer__link-separator {
+    display: none;
+  }
 }

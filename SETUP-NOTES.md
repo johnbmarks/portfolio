@@ -313,7 +313,7 @@ On the branch `add-elasticsearch-brief`.
 2. Replaced the PDF to fix its hidden title, which browsers can show in the tab (pull request #9). The first PDF still had the name of my working copy.
 3. Replaced the PDF with a one-page version, on the branch `update-resume`.
 
-**To update the resume:** in Google Docs, name the document `John_Marks_resume`, then choose **File › Download › PDF Document (.pdf)**. Replace the file in `static/` and keep the same file name, so that the link on the Resume page still works. Leave the phone number out, because the repository is public.
+**To update the resume:** in Google Docs, name the document `John_Marks_resume`, then choose **File › Download › PDF Document (.pdf)**. Replace the file in `static/` and keep the same file name, so that the Resume links still work. Leave the phone number out, because the repository is public.
 
 ### Step 19: About page and new design (2026-12-17 and 2026-12-21)
 
@@ -329,3 +329,20 @@ On the branch `redesign-and-about`.
 **Problem:** the build failed with broken links from the home page to the samples.
 - **Cause:** the site address already starts with `/portfolio`, and so does the Portfolio section. Docusaurus treated `/portfolio/...` as the full address.
 - **Fix:** home page links to samples start with `/portfolio/portfolio/`.
+
+### Step 20: Home and Portfolio pages (2026-12-21)
+
+On the branch `home-and-portfolio-pages`.
+
+1. **Home page:** new banner with the tagline from my LinkedIn banner (I left out the topics, because they looked like menu links), then a short section on what I do and how the site works. The structure follows a showcase site I learned from; the text is my own site's.
+2. **Portfolio page:** now a simple list of links under small headings, without the sidebar. The sidebar still appears on each sample.
+3. **Whole site:** headings are smaller. Claude first tried the beige and brown of my LinkedIn banner, but the text was hard to read, so I went back to blue and yellow (see point 9 for the final colors).
+4. **About page:** new section headings, updated text, and removed the LinkedIn and GitHub links, which are in the footer of every page.
+5. **`static/llms.txt`:** a short list of the main pages for AI agents, in the format proposed at llmstxt.org. If I add or move a sample, this file needs updating too.
+6. **Error and fix:** the Portfolio links in the menu and footer, and the "See my work" button, opened the home page. Docusaurus treats `/portfolio` as the home address, because the site itself is published at `/portfolio/`. The links now use the full address, `/portfolio/portfolio`.
+7. **Text and layout:** updated the wording on the home and About pages, and gave the Portfolio page a centered column with closer spacing.
+8. **Smaller changes:** made the home page banner shorter and centered its content, and gave the About page a clearer description for search results, plus links to my portfolio and resume.
+9. **Colors:** the home page banner and the footer are now cream (`#f5ead3`) with dark blue text. In dark mode they stay dark blue. The colors are the `--site-banner` settings in `src/css/custom.css`.
+10. **Error and fix:** after switching from dark to light mode, the page background could stay dark behind dark text. The light theme didn't set a background color, so I set it to white in `src/css/custom.css`.
+11. **Footer:** now one short row of links, without the "Site" and "Elsewhere" headings.
+12. **Resume:** the Resume links in the menu, footer, and About page now open the PDF in a new tab. I removed the Resume page. The old address, `/portfolio/resume`, sends visitors to the PDF (`static/resume.html`).

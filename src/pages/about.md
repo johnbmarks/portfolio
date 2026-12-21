@@ -5,7 +5,7 @@ description: John Marks is a senior technical writer specializing in developer d
 
 # About
 
-I've spent over a decade developing technical documentation and content for software companies, working with engineering, product, and customer-facing teams.
+I've spent over a decade developing technical documentation and content for software and hardware companies, working with engineering, product, and customer-facing teams.
 
 I've built documentation from the ground up, covering everything from programming guides, API and SDK documentation, and hardware datasheets to installation guides, release notes, white papers, product documentation, and interface text.
 
